@@ -22,7 +22,7 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat '"C:/Users/Admin/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t localhost:5000/abh-app:%BUILD_NUMBER% -t localhost:5000/abh-app:latest .'
             }
         }
 
