@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        DOCKER_EXE = "C:/Users/Admin/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"
     }
 
     stages {
@@ -27,8 +28,8 @@ pipeline {
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+                 bat '"C:/Users/Admin/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" push localhost:5000/abh-app:%BUILD_NUMBER%'
+                bat '"C:/Users/Admin/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" push localhost:5000/abh-app:latest'
             }
         }
     }
